@@ -599,7 +599,11 @@ namespace KeeAgent
 
     private void PwEntryMenuLoadKeyItem_Clicked(object sender, EventArgs e)
     {
-      foreach (var entry in pluginHost.MainWindow.GetSelectedEntries()) {
+      var selectedEntries = pluginHost.MainWindow.GetSelectedEntries();
+      if (selectedEntries == null || selectedEntries.Length == 0)
+        return;
+
+      foreach (var entry in selectedEntries) {
         // if any selected entry contains an SSH key then we show the KeeAgent menu item
         var settings = entry.GetKeeAgentSettings();
         if (settings.AllowUseOfSshKey) {
